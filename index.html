@@ -2,11 +2,65 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simplified Movies API ref</title>
+    <title>Movies Library - Blinker</title>
+    <link rel="icon" href="assets/fes-logo.png" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="app.js"></script>
   </head>
   <body>
+    <div id="app">
+    <div class="flex flex-col" style="display: flex; flex: 1 1 0%; background-color: #07142b;">
+      <div class="navbar flex flex-col">
+
+      <div class=" moble-ver flex content-wrapper justify-between align-center" 
+      style="flex-direction: row; z-index: 1005">
+      <div class="logo">
+        <div data-aos="fade-down"
+        data-aos-delay="300"
+        data-aos-duration="1000">
+      <img src="https://dev.d24jig8s1lr7n9.amplifyapp.com/img/whitelogo.39850b27.png" alt="" class="logo__img" width="50px" />
+      </div>
+      </div>
+
+      <div class="links flex align-center justify-between">
+        <div data-aos="fade-left" data-aos-delay="500" data-aos-duration="1000">
+          <a class="link router-link-active" href="">Home</a>
+        </div>
+        <div data-aos="fade-left" data-aos-delay="700" data-aos-duration="1000">
+          <a class="link" href="">About</a>
+          <a href="https://simplified.org/" target="_blank" class="link">Simplified</a>
+      </div>
+
+          <div class="logo__title"><span>Simplified</span> Flix</div>
+        </div>
+       
+                <button class="search-form__button" type="submit" aria-label="Search">
+              <svg
+                class="search-form__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+        </form>
+    </div>">
+      <header class="header">
+        <div class="header__content">
+          <h1 class="header__title">Movies Library</h1>
+          <p class="header__subtitle">Search and explore your favorite movies</p>
+        </div>
+      </header>
+    </div>
     <nav>
       <div class="logo">
         <img
