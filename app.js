@@ -1,9 +1,34 @@
-async function getData() {
-  const promise = await fetch('https://www.omdbapi.com/?s=marvel&apikey=b9e2239');
- console.log(promise);
+const movieWrapper = document.querySelector(".movies");
+
+
+
+async function getMovies(searchTerm) {
+  const promise = await fetch(
+  `https://www.omdbapi.com/?s=${searchTerm}&apikey=b9e2239`
+ 
+  );
+
 
 const data = await promise.json();
-console.log(data);
+renderMovies(data.Search) 
 }
 
-getData();
+
+
+function onSearchChange(event) {
+  const searchTerm = event.target.value
+  getMovies(searchTerm)
+}
+
+function renderMovies(movies) {
+  console.log(movies)
+  movieWrapper.innerHTML = movies.map((movie) => {
+    return `<div class="movie">
+        <img src="${movie.Poster}" alt="${movie.Title}">
+        <h3>${movie.Title}</h3>
+       <h4>${movie.Year}</h4>
+       <button>learn More</button>
+      </div>`
+  
+  }).join('')
+}

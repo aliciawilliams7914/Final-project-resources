@@ -27,19 +27,22 @@
 
       <div class="links flex align-center justify-between">
         <div data-aos="fade-left" data-aos-delay="500" data-aos-duration="1000">
-          <a class="link router-link-active" href="">Home</a>
+         
         </div>
         <div data-aos="fade-left" data-aos-delay="700" data-aos-duration="1000">
-          <a class="link" href="">About</a>
+          
           <a href="https://simplified.org/" target="_blank" class="link">Simplified</a>
       </div>
+       <a class="link router-link-active" href="">Home</a>
+       <a class="link" href="">Find Your Movies</a>
+       <a class="link" href=""></a>
 
-          <div class="logo__title"><span>Simplified</span> Flix</div>
+          
         </div>
        
                 <button class="search-form__button" type="submit" aria-label="Search">
               <svg
-                class="search-form__icon"
+                
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -53,15 +56,22 @@
             </button>
           </div>
         </form>
-    </div>">
+    </div>
       <header class="header">
         <div class="header__content">
-          <h1 class="header__title">Movies Library</h1>
-          <p class="header__subtitle">Search and explore your favorite movies</p>
+          <img src="https://dev.d24jig8s1lr7n9.amplifyapp.com/img/whitelogo.39850b27.png" alt="" class="header__logo" width="50px" />
+          
+        
+          
+          
+          
         </div>
       </header>
     </div>
     <nav>
+      <div class="logo__title"><span>Simplified</span> Flix</div>
+         <h1 class="h1">Search And Explore Your Favorite Movies</h1>
+        
       <div class="logo">
         <img
           src="./assets/fes-logo.png"
@@ -69,7 +79,9 @@
           class="logo__img"
           width="50px"
         />
-        <div class="logo__title"><span>Simplified</span> Flix</div>
+       
+        
+        
       </div>
       <form class="search-form" id="searchForm">
         <div class="search-form__group">
@@ -77,8 +89,9 @@
             class="search-form__input"
             type="text"
             id="searchInput"
-            placeholder="Search movies..."
+            placeholder="Search by name and find the best movie..."
             required
+            onchange="onSearchChange(event)"
           />
           <!-- no need for button with an onClick because it's part of a form with a type="submit" below  -->
           <button class="search-form__button" type="submit" aria-label="Search">
@@ -113,6 +126,16 @@
           </select>
         </div>
       </div>
+      
+      <section class="search">
+        <div class="movies">
+          
+          <p class="search__subtitle">
+            Use the search bar above to find your favorite movies and explore
+            their details.
+          </p>
+        </div>
+      </section>
 
       <div class="movies-grid" id="moviesGrid">
         <!-- this is where the search results are displayed -->
