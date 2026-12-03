@@ -30,7 +30,7 @@ nav {
     var(--nav-angle),
     /* 135deg, */ /* use 135deg instead of the var(--nav-angle) if you don't plan on navShimmer anim */
     rgba(0, 0, 0, 0.8),
-    rgba(85, 19, 118, 0.7)
+    rgba(49, 6, 73, 0.7)
   );
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -91,7 +91,7 @@ nav:has(.search-form__input:hover) {
 .logo__title {
   letter-spacing: 1px;
   font-weight: 100;
-  font-size: 32px;
+  font-size: 15px;
   margin-left: 8px;
   color: #fff;
 }
@@ -138,6 +138,7 @@ nav:has(.search-form__input:hover) {
 
   
 } 
+
 
 .p {
   font-size: 16px;

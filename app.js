@@ -1,8 +1,9 @@
 const movieWrapper = document.querySelector(".movies");
-
-
+const nameWrapper = document.querySelector(".searchName");
+console.log(movieWrapper)
 
 async function getMovies(searchTerm) {
+  nameWrapper.innerHTML = `${searchTerm}`;
   const promise = await fetch(
   `https://www.omdbapi.com/?s=${searchTerm}&apikey=b9e2239`
  
