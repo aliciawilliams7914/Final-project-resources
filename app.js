@@ -1,6 +1,8 @@
 const movieWrapper = document.querySelector("#moviesGrid");
-const nameWrapper = document.querySelector("#searchName");
-.addEventListener("submit", (event) => {
+const nameWrapper = document.querySelector(".searchName");
+const searchForm = document.querySelector(".search-form");
+
+searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
 })
 console.log(movieWrapper)
