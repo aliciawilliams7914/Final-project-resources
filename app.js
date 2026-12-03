@@ -1,5 +1,5 @@
-const movieWrapper = document.querySelector(".movies");
-const nameWrapper = document.querySelector(".searchName");
+const movieWrapper = document.querySelector("#moviesGrid");
+const nameWrapper = document.querySelector("#searchName");
 console.log(movieWrapper)
 
 async function getMovies(searchTerm) {
@@ -24,11 +24,11 @@ function onSearchChange(event) {
 function renderMovies(movies) {
   console.log(movies)
   movieWrapper.innerHTML = movies.map((movie) => {
-    return `<div class="movie">
-        <img src="${movie.Poster}" alt="${movie.Title}">
-        <h3>${movie.Title}</h3>
-       <h4>${movie.Year}</h4>
-       <button>learn More</button>
+    return `<div class="movie-card">
+      <img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title}">
+      <h3 class="movie-card__title">${movie.Title}</h3>
+       <h4 class="movie-card__year">${movie.Year}</h4>
+       <button class="learn-more-btn">Learn More</button>
       </div>`
   
   }).join('')
