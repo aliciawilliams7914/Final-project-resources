@@ -172,6 +172,13 @@ nav:has(.search-form__input:hover) {
   justify-content: center;
   gap: 8px;
 }
+.header__logo {
+  width: 100px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
 
 .header__title {
   font-size: 32px;
