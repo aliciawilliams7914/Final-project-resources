@@ -1,5 +1,8 @@
 const movieWrapper = document.querySelector("#moviesGrid");
 const nameWrapper = document.querySelector("#searchName");
+.addEventListener("submit", (event) => {
+  event.preventDefault();
+})
 console.log(movieWrapper)
 
 async function getMovies(searchTerm) {
@@ -33,3 +36,4 @@ function renderMovies(movies) {
   
   }).join('')
 }
+app.js
