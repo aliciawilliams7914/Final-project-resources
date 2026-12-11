@@ -23,7 +23,11 @@ renderMovies(data.Search)
 
 function onSearchChange(event) {
   const searchTerm = event.target.value
+<<<<<<< HEAD
   getMovies(searchTerm)  
+=======
+  getMovies(searchTerm)
+>>>>>>> d53279106100e473dce0eedda9a977cfb187fcf3
 }
 
 function renderMovies(movies) {
