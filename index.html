@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<title>Simplified Flix</title>
+		<link rel="icon" href="./assets/fes-logo.png" />
+		<link rel="stylesheet" href="./style.css" />
+		<script src="./app.js" defer></script>
+	</head>
+	<body>
+		<nav class="nav" aria-label="Primary navigation">
+			<div class="nav__container">
+				<div class="nav__logo logo">
+					<img
+						class="logo__img"
+						src="./assets/fes-logo.png"
+						alt=""
+						width="34"
+						height="34"
+					/>
+					<div class="logo__title"><span>Simplified</span> Flix</div>
+				</div>
+
+				<ul class="nav__links">
+					<li><a class="nav__link" href="#">Home</a></li>
+					<li><a class="nav__link" href="#movies">Find Your Movies</a></li>
+					<li><a class="nav__link--primary" href="#footer">Contact</a></li>
+				</ul>
+			</div>
+		</nav>
+
+		<header class="header">
+			<h1 class="header__title">Search And Explore Your Favorite Movies</h1>
+
+			<form class="search-form" id="searchForm" role="search">
+				<div class="search-form__group">
+					<label class="visually-hidden" for="searchInput">Search movies</label>
+					<input
+						class="search-form__input"
+						id="searchInput"
+						name="search"
+						type="search"
+						placeholder="Search by name and find the best movie..."
+						required
+					/>
+					<button class="search-form__button" type="submit" aria-label="Search">
+						<svg
+							class="search-form__icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="11" cy="11" r="7"></circle>
+							<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+						</svg>
+					</button>
+				</div>
+			</form>
+		</header>
+
+		<main id="movies">
+			<div class="controls">
+				<p class="controls__results" id="resultsInfo">
+					<span>Showing:</span>
+					<span id="resultsName">Avengers</span>
+				</p>
+				<div class="controls__sort">
+					<label for="sortSelect">Sort:</label>
+					<select class="controls__select" id="sortSelect">
+						<option value="default">Default</option>
+						<option value="a-z">A - Z</option>
+						<option value="z-a">Z - A</option>
+						<option value="newest">Newest</option>
+						<option value="oldest">Oldest</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="movies" id="moviesGrid" aria-live="polite"></div>
+		</main>
+
+		<footer id="footer">
+			<p>Created by Simplified.org. Powered by OMDBapi.</p>
+		</footer>
+	</body>
+</html>

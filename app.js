@@ -1,45 +1,91 @@
 const movieWrapper = document.querySelector("#moviesGrid");
-const nameWrapper = document.querySelector(".searchName");
-const searchForm = document.querySelector(".search-form");
+const resultsName = document.querySelector("#resultsName");
+const searchForm = document.querySelector("#searchForm");
+const searchInput = document.querySelector("#searchInput");
+const sortSelect = document.querySelector("#sortSelect");
 
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-})
-console.log(movieWrapper)
+const OMDB_API_URL = "https://www.omdbapi.com/";
+const OMDB_API_KEY = "b9e2239";
+
+let currentMovies = [];
 
 async function getMovies(searchTerm) {
-  nameWrapper.innerHTML = `${searchTerm}`;
-  const promise = await fetch(
-  `https://www.omdbapi.com/?s=${searchTerm}&apikey=b9e2239`
- 
-  );
+  const term = searchTerm.trim();
 
+  if (!term) {
+    return;
+  }
 
-const data = await promise.json();
-renderMovies(data.Search) 
-}
+  resultsName.textContent = term;
+  movieWrapper.innerHTML =
+    '<div class="movie-card__poster-placeholder">Loading movies...</div>';
 
+  try {
+    const url = new URL(OMDB_API_URL);
+    url.searchParams.set("s", term);
+    url.searchParams.set("apikey", OMDB_API_KEY);
 
+    const response = await fetch(url);
 
-function onSearchChange(event) {
-  const searchTerm = event.target.value
-<<<<<<< HEAD
-  getMovies(searchTerm)  
-=======
-  getMovies(searchTerm)
->>>>>>> d53279106100e473dce0eedda9a977cfb187fcf3
+    if (!response.ok) {
+      throw new Error(`Movie request failed (${response.status})`);
+    }
+
+    const data = await response.json();
+
+    if (data.Response === "False") {
+      currentMovies = [];
+      movieWrapper.innerHTML =
+        '<div class="movie-card__poster-placeholder">No movies found</div>';
+      return;
+    }
+
+    currentMovies = data.Search ?? [];
+    renderMovies(currentMovies);
+  } catch (error) {
+    console.error(error);
+    currentMovies = [];
+    movieWrapper.innerHTML =
+      '<div class="movie-card__poster-placeholder">Unable to load movies</div>';
+  }
 }
 
 function renderMovies(movies) {
-  console.log(movies)
-  movieWrapper.innerHTML = movies.map((movie) => {
-    return `<div class="movie-card">
-      <img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title}">
-      <h3 class="movie-card__title">${movie.Title}</h3>
-       <h4 class="movie-card__year">${movie.Year}</h4>
-       <button class="learn-more-btn">Learn More</button>
-      </div>`
-  
-  }).join('')
+  if (sortSelect.value === "a-z") {
+    movies = [...movies].sort((a, b) => a.Title.localeCompare(b.Title));
+  } else if (sortSelect.value === "z-a") {
+    movies = [...movies].sort((a, b) => b.Title.localeCompare(a.Title));
+  } else if (sortSelect.value === "newest") {
+    movies = [...movies].sort((a, b) => Number(b.Year) - Number(a.Year));
+  } else if (sortSelect.value === "oldest") {
+    movies = [...movies].sort((a, b) => Number(a.Year) - Number(b.Year));
+  }
+
+  movieWrapper.innerHTML = movies
+    .map((movie) => {
+      const poster =
+        movie.Poster && movie.Poster !== "N/A"
+          ? `<img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title} poster" />`
+          : '<div class="movie-card__poster-placeholder">Movie Poster<br />Not Available</div>';
+
+      return `
+        <article class="movie-card">
+          ${poster}
+          <h2 class="movie-card__title">${movie.Title}</h2>
+          <p class="movie-card__year">${movie.Year}</p>
+        </article>
+      `;
+    })
+    .join("");
 }
-app.js
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  getMovies(searchInput.value);
+});
+
+sortSelect.addEventListener("change", () => {
+  renderMovies(currentMovies);
+});
+
+getMovies("Avengers");
