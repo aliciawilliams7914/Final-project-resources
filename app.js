@@ -38,6 +38,7 @@ async function getMovies(searchTerm) {
       movieWrapper.innerHTML =
         '<div class="movie-card__poster-placeholder">No movies found</div>';
       return;
+      
     }
 
     currentMovies = data.Search ?? [];

@@ -8,9 +8,9 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: "Geist", sans-serif;
-  color: #202124;
+  color: #3d455d;
   background-image:
-    linear-gradient(120deg, #b1fdfddc, #ffffffda),
+    linear-gradient(120deg, #4f0f92dc, #ffffffda),
     url("./assets/bg-movie-blur.png");
   background-size: cover;
   background-repeat: no-repeat;
@@ -30,7 +30,7 @@ body {
   min-height: 112px;
   padding: 24px 32px;
   color: white;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.88), rgba(78, 78, 78, 0.72));
+  background: linear-gradient(135deg, rgba(20, 3, 3, 0.88), rgba(78, 78, 78, 0.72));
   border-radius: 0 0 24% 24%;
 }
 
