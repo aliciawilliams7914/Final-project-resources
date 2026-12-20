@@ -40,4 +40,18 @@ function renderMovies(movies) {
   
   }).join('')
 }
+
+function sortMovies(event) {
+ const sortBy = event.target.value;
+ const sorted = [...currentMovies];
+
+ if (sortBy === "A_To_Z") {
+  sorted.sort((a, b) => a.Title.localeCompare(b.Title));
+} else if (sortBy === "NEWEST") {
+  sorted.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
+} else if (sortBy === "OLDEST") {
+  sorted.sort((a, b) => parseInt(a.Year) - parseInt(b.Year));
+}
+renderMovies(sorted)
+}
 app.js

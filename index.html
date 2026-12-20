@@ -70,15 +70,16 @@
       <div class="controls">
         <p id="resultsInfo" class="resultsInfo"><span>Showing: <span class="searchName"></span></span></p>
         <div>
-          <label for="sortSelect">Sort:</label>
-          <select id="sortSelect">
+          <div class="price-filter flex flex-col">
+          <select id="sort" onchange="sortMovies(event)">
             <option value="default">Default</option>
-            <option value="a-z">A - Z</option>
-            <option value="z-a">Z - A</option>
-            <option value="newest">Newest</option>
-            <option value="oldest">Oldest</option>
+            <option value="A_TO_Z">A to Z</option>
+            <option value="Z_TO_A">Z - A</option>
+            <option value="NEWEST">Newest first</option>
+            <option value="OLDEST">Oldest first</option>
           </select>
         </div>
+      </div>
       </div>
       
       <section class="search">
