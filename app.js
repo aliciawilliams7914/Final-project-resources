@@ -1,6 +1,7 @@
 const movieWrapper = document.querySelector("#moviesGrid");
 const nameWrapper = document.querySelector(".searchName");
 const searchForm = document.querySelector(".search-form");
+let currentMovies = []
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -16,7 +17,8 @@ async function getMovies(searchTerm) {
 
 
 const data = await promise.json();
-renderMovies(data.Search) 
+currentMovies = data.Search.slice (0, 8)
+renderMovies(currentMovies) 
 }
 
 
