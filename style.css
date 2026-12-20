@@ -36,17 +36,15 @@ nav {
   background-repeat: no-repeat;
   color: white;
   padding: 40px 50px 70px;
-  display: grid;
-  /* 1fr auto 1fr keeps the middle column centered no matter how wide .logo is */
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  
   border-radius: 0 0 30% 30%;
   transition: --nav-angle 300ms ease, all 1s ease;
 }
-.nav__link--list {
+.nav__content {
   display: flex;
-  justify-content: flex-end;
- align-items: flex-start;
+  justify-content: space-between;
+  align-items: center;
+ 
   gap: 16px;
 }
 
