@@ -55,7 +55,7 @@ function sortMovies(sortType) {
 
  if (sortBy === "A_To_Z") {
   sorted.sort((a, b) => a.Title.localeCompare(b.Title));
- }else if (sortType === 'Z_To_A') {
+ }else if (sortType === "Z_To_A") {
   sorted.sort((a, b) => b.Title.localeCompare(a.Title));
  
  
