@@ -1,6 +1,7 @@
 const movieWrapper = document.querySelector("#moviesGrid");
 const nameWrapper = document.querySelector(".searchName");
 const searchForm = document.querySelector(".search-form");
+const sortSelect = document.querySelector("#sort");
 let currentMovies = []
 
 searchForm.addEventListener("submit", (event) => {
@@ -50,12 +51,12 @@ sortSelect.addEventListener('change', (event) => {
 });
 
 function sortMovies(sortType) {
- const sortBy = event.target.value;
+ const sortBy = sortType
  const sorted = [...currentMovies];
 
- if (sortBy === "A_To_Z") {
+ if (sortBy === "A_TO_Z") {
   sorted.sort((a, b) => a.Title.localeCompare(b.Title));
- }else if (sortType === "Z_To_A") {
+ }else if (sortType === "Z_TO_A") {
   sorted.sort((a, b) => b.Title.localeCompare(a.Title));
  
  
