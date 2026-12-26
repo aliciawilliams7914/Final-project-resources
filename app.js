@@ -17,7 +17,7 @@ async function getMovies(searchTerm) {
 
 
 const data = await promise.json();
-currentMovies = data.Search.slice (0, 8)
+currentMovies = data.Search.slice (0, 10)
 renderMovies(currentMovies) 
 }
 
