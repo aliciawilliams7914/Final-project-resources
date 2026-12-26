@@ -67,4 +67,3 @@ function sortMovies(sortType) {
 }
 renderMovies(sorted)
 }
-app.js
