@@ -28,6 +28,9 @@ function onSearchChange(event) {
   getMovies(searchTerm)
 }
 
+
+
+
 function renderMovies(movies) {
   console.log(movies)
   movieWrapper.innerHTML = movies.map((movie) => {
@@ -47,6 +50,7 @@ function sortMovies(event) {
 
  if (sortBy === "A_To_Z") {
   sorted.sort((a, b) => a.Title.localeCompare(b.Title));
+ 
 } else if (sortBy === "NEWEST") {
   sorted.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
 } else if (sortBy === "OLDEST") {
