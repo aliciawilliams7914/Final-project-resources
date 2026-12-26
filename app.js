@@ -44,12 +44,20 @@ function renderMovies(movies) {
   }).join('')
 }
 
-function sortMovies(event) {
+sortSelect.addEventListener('change', (event) => {
+  sortMovies(event.target.value);
+
+});
+
+function sortMovies(sortType) {
  const sortBy = event.target.value;
  const sorted = [...currentMovies];
 
  if (sortBy === "A_To_Z") {
   sorted.sort((a, b) => a.Title.localeCompare(b.Title));
+ }else if (sortType === 'Z_To_A') {
+  sorted.sort((a, b) => b.Title.localeCompare(a.Title));
+ 
  
 } else if (sortBy === "NEWEST") {
   sorted.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
